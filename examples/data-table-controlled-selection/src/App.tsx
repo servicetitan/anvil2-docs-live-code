@@ -106,8 +106,10 @@ const formatStatus = (value: StatusValue) =>
   );
 
 const sortStatus = (valueA: StatusValue, valueB: StatusValue) => {
-  const statusA = valueA && valueA.length > 0 ? statusOrder[valueA[0]] : 999;
-  const statusB = valueB && valueB.length > 0 ? statusOrder[valueB[0]] : 999;
+  const firstA = valueA?.[0];
+  const firstB = valueB?.[0];
+  const statusA = firstA ? statusOrder[firstA] : 999;
+  const statusB = firstB ? statusOrder[firstB] : 999;
 
   return statusA - statusB;
 };

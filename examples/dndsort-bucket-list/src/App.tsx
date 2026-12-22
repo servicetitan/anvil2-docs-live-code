@@ -8,6 +8,9 @@ import {
 import { useState } from "react";
 
 type Buckets = {
+  "zone-1": (string | number)[];
+  "zone-2": (string | number)[];
+  other: (string | number)[];
   [key: string]: (string | number)[];
 };
 

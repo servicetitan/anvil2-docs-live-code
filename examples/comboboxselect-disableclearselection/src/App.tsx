@@ -20,7 +20,9 @@ const items = [
 ];
 
 function App() {
-  const [selectedItem, setSelectedItem] = useState<Item | null>(items[1]);
+  const [selectedItem, setSelectedItem] = useState<Item | null>(
+    items[1] ?? null,
+  );
 
   return (
     <div style={{ minWidth: "384px", minHeight: "284px" }}>

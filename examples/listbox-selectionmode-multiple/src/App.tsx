@@ -7,7 +7,7 @@ type Item = {
 };
 
 function App() {
-  const itemGroups: Item[][] = [
+  const itemGroups: [[Item, Item], [Item, Item]] = [
     [
       { id: 1, label: "Apple" },
       { id: 2, label: "Banana" },

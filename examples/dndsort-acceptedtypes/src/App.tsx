@@ -12,6 +12,9 @@ type Items = {
 };
 
 type Buckets = {
+  start: (string | number)[];
+  "zone-1": (string | number)[];
+  "zone-2": (string | number)[];
   [key: string]: (string | number)[];
 };
 
@@ -40,12 +43,12 @@ function App() {
 
       // Remove the item from its previous bucket
       const prevKey = event.previousZoneId || "start";
-      newBuckets[prevKey] = newBuckets[prevKey].filter(
+      newBuckets[prevKey] = (newBuckets[prevKey] ?? []).filter(
         (id) => id !== event.draggableId,
       );
 
       // Add the item to the target bucket
-      newBuckets[event.zoneId] = newBuckets[event.zoneId].concat(
+      newBuckets[event.zoneId] = (newBuckets[event.zoneId] ?? []).concat(
         event.draggableId,
       );
 
@@ -72,16 +75,20 @@ function App() {
             label="Produce basket"
             orientation="vertical"
           >
-            {buckets["start"].map((itemId) => (
-              <DndSort.Card
-                key={itemId}
-                label={options[itemId].name}
-                id={itemId}
-                type={options[itemId].type}
-              >
-                {options[itemId].name}
-              </DndSort.Card>
-            ))}
+            {buckets["start"].map((itemId) => {
+              const option = options[itemId];
+              if (!option) return null;
+              return (
+                <DndSort.Card
+                  key={itemId}
+                  label={option.name}
+                  id={itemId}
+                  type={option.type}
+                >
+                  {option.name}
+                </DndSort.Card>
+              );
+            })}
           </DndSort.Zone>
           <DndSort.Zone
             id="zone-1"
@@ -90,16 +97,20 @@ function App() {
             orientation="vertical"
           >
             <Text>This zone only accepts fruits.</Text>
-            {buckets["zone-1"].map((itemId) => (
-              <DndSort.Card
-                key={itemId}
-                label={options[itemId].name}
-                id={itemId}
-                type={options[itemId].type}
-              >
-                {options[itemId].name}
-              </DndSort.Card>
-            ))}
+            {buckets["zone-1"].map((itemId) => {
+              const option = options[itemId];
+              if (!option) return null;
+              return (
+                <DndSort.Card
+                  key={itemId}
+                  label={option.name}
+                  id={itemId}
+                  type={option.type}
+                >
+                  {option.name}
+                </DndSort.Card>
+              );
+            })}
           </DndSort.Zone>
 
           <DndSort.Zone
@@ -109,16 +120,20 @@ function App() {
             orientation="vertical"
           >
             <Text>This zone only accepts vegetables</Text>
-            {buckets["zone-2"].map((itemId) => (
-              <DndSort.Card
-                key={itemId}
-                label={options[itemId].name}
-                id={itemId}
-                type={options[itemId].type}
-              >
-                {options[itemId].name}
-              </DndSort.Card>
-            ))}
+            {buckets["zone-2"].map((itemId) => {
+              const option = options[itemId];
+              if (!option) return null;
+              return (
+                <DndSort.Card
+                  key={itemId}
+                  label={option.name}
+                  id={itemId}
+                  type={option.type}
+                >
+                  {option.name}
+                </DndSort.Card>
+              );
+            })}
           </DndSort.Zone>
         </Grid>
         <details>

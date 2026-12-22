@@ -29,7 +29,7 @@ const filterOptions = [
 
 function OperatorSelect() {
   const [operator, setOperator] = useState<SelectFieldOption | null>(
-    operatorOptions[0],
+    operatorOptions[0] ?? null,
   );
 
   return (

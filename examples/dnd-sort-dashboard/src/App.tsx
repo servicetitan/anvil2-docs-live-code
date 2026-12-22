@@ -2,6 +2,10 @@ import { useState } from "react";
 import { DndSort, Grid, type DndSortChangeEvent } from "@servicetitan/anvil2";
 
 type Buckets = {
+  "zone-1": (string | number)[];
+  "zone-2": (string | number)[];
+  "zone-3": (string | number)[];
+  "zone-4": (string | number)[];
   [key: string]: (string | number)[];
 };
 
@@ -35,28 +39,24 @@ function App() {
       // Create a copy of the current buckets
       const newBuckets = { ...prevBuckets };
 
-      const targetBucketItems = newBuckets[event.zoneId];
+      const [itemToSwapOut] = newBuckets[event.zoneId] ?? [];
       const draggableId = event.draggableId;
       const previousZoneId = event.previousZoneId;
 
       // Check if there's an item in the target zone and it's not the item being dragged
-      if (
-        targetBucketItems &&
-        targetBucketItems.length > 0 &&
-        targetBucketItems[0] !== draggableId
-      ) {
-        const itemToSwapOut = targetBucketItems[0]; // Assuming only one item per zone for simplicity or taking the first one
+      if (itemToSwapOut !== undefined && itemToSwapOut !== draggableId) {
         // Remove the item from its previous bucket (the draggableId)
         if (previousZoneId) {
-          newBuckets[previousZoneId] = newBuckets[previousZoneId].filter(
-            (id) => id !== draggableId,
-          );
+          newBuckets[previousZoneId] = (
+            newBuckets[previousZoneId] ?? []
+          ).filter((id) => id !== draggableId);
         }
         // Add the item that was in the target bucket to the previous bucket
         if (previousZoneId) {
           // Only if there was a previous zone
-          newBuckets[previousZoneId] =
-            newBuckets[previousZoneId].concat(itemToSwapOut);
+          newBuckets[previousZoneId] = (
+            newBuckets[previousZoneId] ?? []
+          ).concat(itemToSwapOut);
         }
 
         // Replace the item in the target bucket with the draggableId
@@ -66,13 +66,15 @@ function App() {
 
         // Remove the item from its previous bucket
         if (previousZoneId) {
-          newBuckets[previousZoneId] = newBuckets[previousZoneId].filter(
-            (id) => id !== draggableId,
-          );
+          newBuckets[previousZoneId] = (
+            newBuckets[previousZoneId] ?? []
+          ).filter((id) => id !== draggableId);
         }
 
         // Add the item to the target bucket
-        newBuckets[event.zoneId] = newBuckets[event.zoneId].concat(draggableId);
+        newBuckets[event.zoneId] = (newBuckets[event.zoneId] ?? []).concat(
+          draggableId,
+        );
       }
 
       return newBuckets;

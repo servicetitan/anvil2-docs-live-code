@@ -13,7 +13,7 @@ const items: Item[] = [
   { id: 4, name: "Jane Doe" },
   { id: 5, name: "Meadow Hunter" },
 ];
-const defaultItems = [items[1], items[4]];
+const defaultItems = items.filter((item) => [2, 5].includes(item.id));
 
 function App() {
   const [, setSelected] = useState<Item[] | null>();
@@ -48,7 +48,7 @@ function App() {
         onChange={setSelected}
         filterOptions={{ keys: ["name"] }}
         multiple
-        defaultSelectedItems={[items[1], items[2], items[3], items[4]]}
+        defaultSelectedItems={items.slice(1, 5)}
       >
         <Combobox.SearchField label="Select Teammate" />
         <Combobox.Content>

@@ -14,9 +14,11 @@ function App() {
   ]);
 
   const handleUpdate = (state: CheckboxState, index: number) => {
-    const newArr = [...list];
-    newArr[index].checked = !state.checked;
-    setList(newArr);
+    setList(
+      list.map((item, i) =>
+        i === index ? { ...item, checked: !state.checked } : item,
+      ),
+    );
   };
 
   return (

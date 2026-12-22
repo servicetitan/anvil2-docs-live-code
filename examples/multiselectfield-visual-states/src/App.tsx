@@ -22,7 +22,7 @@ function App() {
         label="Disabled"
         placeholder="Search books..."
         options={options}
-        value={[options[0]]}
+        value={options.slice(0, 1)}
         onSelectedOptionsChange={setValue}
         disabled
       />
@@ -30,7 +30,7 @@ function App() {
         label="Read-only"
         placeholder="Search books..."
         options={options}
-        value={[options[0]]}
+        value={options.slice(0, 1)}
         onSelectedOptionsChange={setValue}
         readOnly
       />

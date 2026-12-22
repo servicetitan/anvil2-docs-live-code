@@ -12,6 +12,9 @@ type Items = {
 };
 
 type Buckets = {
+  "zone-1": (string | number)[];
+  "zone-2": (string | number)[];
+  other: (string | number)[];
   [key: string]: (string | number)[];
 };
 
@@ -72,15 +75,15 @@ function App() {
       <Flex direction="column" gap="8" style={{ width: "100%" }}>
         {buckets.other.length > 0 && (
           <Grid templateColumns="repeat(5, 1fr)" gap="4">
-            {buckets.other.map((itemId) => (
-              <DndSort.Card
-                key={itemId}
-                label={foodItems[itemId].label}
-                id={itemId}
-              >
-                <Text>{foodItems[itemId].label}</Text>
-              </DndSort.Card>
-            ))}
+            {buckets.other.map((itemId) => {
+              const food = foodItems[itemId];
+              if (!food) return null;
+              return (
+                <DndSort.Card key={itemId} label={food.label} id={itemId}>
+                  <Text>{food.label}</Text>
+                </DndSort.Card>
+              );
+            })}
           </Grid>
         )}
 
@@ -95,15 +98,15 @@ function App() {
             defaultDropPosition="end"
           >
             <Text>Zone 1</Text>
-            {buckets["zone-1"].map((itemId) => (
-              <DndSort.Card
-                key={itemId}
-                label={foodItems[itemId].label}
-                id={itemId}
-              >
-                <Text>{foodItems[itemId].label}</Text>
-              </DndSort.Card>
-            ))}
+            {buckets["zone-1"].map((itemId) => {
+              const food = foodItems[itemId];
+              if (!food) return null;
+              return (
+                <DndSort.Card key={itemId} label={food.label} id={itemId}>
+                  <Text>{food.label}</Text>
+                </DndSort.Card>
+              );
+            })}
           </DndSort.Zone>
 
           <DndSort.Zone
@@ -116,15 +119,15 @@ function App() {
             defaultDropPosition="end"
           >
             <Text>Zone 2</Text>
-            {buckets["zone-2"].map((itemId) => (
-              <DndSort.Card
-                key={itemId}
-                label={foodItems[itemId].label}
-                id={itemId}
-              >
-                <Text>{foodItems[itemId].label}</Text>
-              </DndSort.Card>
-            ))}
+            {buckets["zone-2"].map((itemId) => {
+              const food = foodItems[itemId];
+              if (!food) return null;
+              return (
+                <DndSort.Card key={itemId} label={food.label} id={itemId}>
+                  <Text>{food.label}</Text>
+                </DndSort.Card>
+              );
+            })}
           </DndSort.Zone>
         </Grid>
         <div>

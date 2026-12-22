@@ -18,18 +18,7 @@ const items: Item[] = [
   { id: 9, name: "Strawberry" },
   { id: 10, name: "Watermelon" },
 ];
-const defaultItems = [
-  items[0],
-  items[1],
-  items[2],
-  items[3],
-  items[4],
-  items[5],
-  items[6],
-  items[7],
-  items[8],
-  items[9],
-];
+const defaultItems = items.slice(0, 10);
 
 function App() {
   const [, setSelected] = useState<Item[] | null>();

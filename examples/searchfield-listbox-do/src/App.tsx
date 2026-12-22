@@ -17,7 +17,7 @@ function App() {
     { id: 10, label: "Strawberry" },
   ];
 
-  const [selected, setSelected] = useState<Item>(items[1]);
+  const [selected, setSelected] = useState<Item | undefined>(items[1]);
   const [result, setResult] = useState<Item[]>(items);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -53,11 +53,7 @@ function App() {
           items={result}
           selected={selected}
           onSelectionChange={(selection: Item | undefined) => {
-            setSelected(
-              items.find(
-                (item) => item?.label === selection?.label,
-              ) as (typeof items)[number],
-            );
+            setSelected(items.find((item) => item.label === selection?.label));
           }}
         >
           {({ items }) =>

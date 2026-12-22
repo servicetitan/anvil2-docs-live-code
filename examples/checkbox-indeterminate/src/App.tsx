@@ -44,42 +44,45 @@ function App() {
   // Note: this only works with 2 level
   const handleUpdate = (position: number, parent?: number) => {
     const newArr = [...list];
-    if (typeof parent != "undefined") {
-      const childrenNodes = newArr[parent].childrenNodes;
+    if (typeof parent !== "undefined") {
+      const parentItem = newArr[parent];
+      const childrenNodes = parentItem?.childrenNodes;
+      const child = childrenNodes?.[position];
       if (
+        parentItem &&
         childrenNodes &&
+        child &&
         Array.isArray(childrenNodes) &&
         childrenNodes.length > 0
       ) {
-        childrenNodes[position].checked = !childrenNodes[position].checked;
-        newArr[parent].childrenNodes = childrenNodes;
+        child.checked = !child.checked;
+        parentItem.childrenNodes = childrenNodes;
 
         // Check parent if all childrenNodes are checked
         if (childrenNodes.every((item) => item.checked)) {
-          newArr[parent].indeterminate = false;
-          newArr[parent].checked = true;
+          parentItem.indeterminate = false;
+          parentItem.checked = true;
         }
         // Indeterminate parent if childrenNodes are partially checked
         else if (childrenNodes.some((item) => item.checked === true)) {
-          newArr[parent].indeterminate = true;
+          parentItem.indeterminate = true;
         }
 
         // Uncheck parent if all childrenNodes are unchecked
         else if (childrenNodes.every((item) => item.checked === false)) {
-          newArr[parent].checked = false;
-          newArr[parent].indeterminate = false;
+          parentItem.checked = false;
+          parentItem.indeterminate = false;
         }
       }
     } else {
-      if (newArr[position].childrenNodes) {
-        const newState = !newArr[position].checked;
-        newArr[position].checked = newState;
-        newArr[position].indeterminate = false;
-        newArr[position].childrenNodes?.forEach(
-          (item) => (item.checked = newState),
-        );
-      } else {
-        newArr[position].checked = !newArr[position].checked;
+      const item = newArr[position];
+      if (item?.childrenNodes) {
+        const newState = !item.checked;
+        item.checked = newState;
+        item.indeterminate = false;
+        item.childrenNodes.forEach((child) => (child.checked = newState));
+      } else if (item) {
+        item.checked = !item.checked;
       }
     }
     setList(newArr);

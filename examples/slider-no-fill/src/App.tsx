@@ -9,7 +9,7 @@ function App() {
       defaultValue={1}
       min={0}
       max={3}
-      formatValue={(value) => quarters[value]}
+      formatValue={(value) => quarters[value] ?? ""}
       marks={quarters.map((label, value) => ({ value, label }))}
       showFill={false}
       showValue={false}

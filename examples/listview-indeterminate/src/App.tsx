@@ -26,8 +26,10 @@ function App() {
     <ListView
       items={listItems}
       // in reality, these should be managed by separate logic/state
-      selected={[listItems[1], listItems[3]]}
-      indeterminate={[listItems[0]]}
+      selected={listItems.filter(
+        (item) => item.id === "ben" || item.id === "james",
+      )}
+      indeterminate={listItems.filter((item) => item.id === "dt")}
     >
       {(_items) =>
         listItems.map((item) => (

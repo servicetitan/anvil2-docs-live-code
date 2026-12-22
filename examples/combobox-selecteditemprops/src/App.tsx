@@ -20,11 +20,7 @@ const items = [
 ];
 
 function App() {
-  const [, setSelectedItems] = useState<Item[] | null>([
-    items[4],
-    items[5],
-    items[6],
-  ]);
+  const [, setSelectedItems] = useState<Item[] | null>(items.slice(4, 7));
 
   return (
     <div style={{ minWidth: "384px", minHeight: "284px" }}>
@@ -33,7 +29,7 @@ function App() {
         items={items}
         itemToString={(item) => (item ? item.name : "")}
         itemToKey={(item) => (item ? item.id : null)}
-        defaultSelectedItems={[items[4], items[5], items[6]]}
+        defaultSelectedItems={items.slice(4, 7)}
         onChange={setSelectedItems}
         filterOptions={{ keys: ["name"] }}
         defaultIsOpen

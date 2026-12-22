@@ -71,9 +71,7 @@ function App() {
         onSelectedOptionsChange={setSingleValue}
         defaultExpandLevel={1}
         trigger={(props) => (
-          <Button {...props}>
-            {singleValue.length > 0 ? singleValue[0].label : "Single"}
-          </Button>
+          <Button {...props}>{singleValue[0]?.label ?? "Single"}</Button>
         )}
       />
     </Flex>

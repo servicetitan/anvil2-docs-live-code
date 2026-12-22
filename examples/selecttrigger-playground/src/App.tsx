@@ -22,14 +22,12 @@ const items = [
 ];
 
 function App() {
-  const [selectedItems, setSelectedItems] = useState<Item[] | null>([
-    items[2],
-    items[3],
-  ]);
-  const [dialogSelectedItems, setDialogSelectedItems] = useState<Item[]>([
-    items[2],
-    items[3],
-  ]);
+  const [selectedItems, setSelectedItems] = useState<Item[] | null>(
+    items.slice(2, 4),
+  );
+  const [dialogSelectedItems, setDialogSelectedItems] = useState<Item[]>(
+    items.slice(2, 4),
+  );
   const [openDialog, setOpenDialog] = useState(false);
 
   const handleDialogClose = () => setOpenDialog(false);

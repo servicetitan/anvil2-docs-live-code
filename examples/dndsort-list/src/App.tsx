@@ -49,11 +49,15 @@ function App() {
           label="Zone 1"
           defaultDropPosition="end"
         >
-          {order.map((itemId) => (
-            <DndSort.Card key={itemId} label={teams[itemId].name} id={itemId}>
-              {teams[itemId].name}
-            </DndSort.Card>
-          ))}
+          {order.map((itemId) => {
+            const team = teams[itemId];
+            if (!team) return null;
+            return (
+              <DndSort.Card key={itemId} label={team.name} id={itemId}>
+                {team.name}
+              </DndSort.Card>
+            );
+          })}
           <Text size="small">
             {`Sorry if your team wasn't listed, it's just an example :D`}
           </Text>

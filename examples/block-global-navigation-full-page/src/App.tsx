@@ -924,7 +924,7 @@ function GoToDialog({
       aria-label="Go to"
       style={{ colorScheme: "dark" }}
       initialFocusResolver={(focusables) =>
-        focusables.find((el) => el.tagName === "INPUT") ?? focusables[0]
+        focusables.find((el) => el.tagName === "INPUT")
       }
     >
       <Dialog.Content

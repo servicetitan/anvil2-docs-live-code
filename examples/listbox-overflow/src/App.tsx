@@ -8,7 +8,7 @@ type Item = {
 };
 
 function App() {
-  const itemGroups: Item[][] = [
+  const itemGroups: [[Item, Item], [Item]] = [
     [
       { id: 1, label: "This is a really long option that will wrap" },
       { id: 2, label: "This is a really long selected option that will wrap" },

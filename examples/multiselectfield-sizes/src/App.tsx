@@ -14,15 +14,15 @@ const options: MultiSelectFieldOption[] = [
 ];
 
 function App() {
-  const [smallValue, setSmallValue] = useState<MultiSelectFieldOption[]>([
-    options[0],
-  ]);
-  const [mediumValue, setMediumValue] = useState<MultiSelectFieldOption[]>([
-    options[0],
-  ]);
-  const [largeValue, setLargeValue] = useState<MultiSelectFieldOption[]>([
-    options[0],
-  ]);
+  const [smallValue, setSmallValue] = useState<MultiSelectFieldOption[]>(
+    options.slice(0, 1),
+  );
+  const [mediumValue, setMediumValue] = useState<MultiSelectFieldOption[]>(
+    options.slice(0, 1),
+  );
+  const [largeValue, setLargeValue] = useState<MultiSelectFieldOption[]>(
+    options.slice(0, 1),
+  );
 
   return (
     <Flex direction="column" gap="6" style={{ maxWidth: 320 }}>

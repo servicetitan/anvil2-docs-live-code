@@ -9,6 +9,9 @@ import {
 } from "@servicetitan/anvil2";
 
 type Buckets = {
+  "zone-1": (string | number)[];
+  "zone-2": (string | number)[];
+  "zone-3": (string | number)[];
   [key: string]: (string | number)[];
 };
 
@@ -44,13 +47,13 @@ function App() {
       // Remove the item from its previous bucket
       const prevKey = event.previousZoneId;
       if (prevKey) {
-        newBuckets[prevKey] = newBuckets[prevKey].filter(
+        newBuckets[prevKey] = (newBuckets[prevKey] ?? []).filter(
           (id) => id !== event.draggableId,
         );
       }
 
       // Add the item to the target bucket
-      newBuckets[event.zoneId] = newBuckets[event.zoneId].concat(
+      newBuckets[event.zoneId] = (newBuckets[event.zoneId] ?? []).concat(
         event.draggableId,
       );
 

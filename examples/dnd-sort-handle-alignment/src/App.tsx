@@ -19,17 +19,21 @@ function App() {
 
   return (
     <DndSort>
-      {order.map((itemId) => (
-        <DndSort.Card
-          key={itemId}
-          label={teams[itemId].name}
-          id={itemId}
-          alignItems="center"
-          style={{ width: "400px" }}
-        >
-          {teams[itemId].name}
-        </DndSort.Card>
-      ))}
+      {order.map((itemId) => {
+        const team = teams[itemId];
+        if (!team) return null;
+        return (
+          <DndSort.Card
+            key={itemId}
+            label={team.name}
+            id={itemId}
+            alignItems="center"
+            style={{ width: "400px" }}
+          >
+            {team.name}
+          </DndSort.Card>
+        );
+      })}
     </DndSort>
   );
 }

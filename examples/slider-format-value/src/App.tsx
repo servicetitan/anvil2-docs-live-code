@@ -9,7 +9,7 @@ function App() {
       defaultValue={1}
       min={0}
       max={2}
-      formatValue={(value) => tiers[value]}
+      formatValue={(value) => tiers[value] ?? ""}
       marks={tiers.map((label, value) => ({ value, label }))}
       showValue={false}
       style={{ width: 320 }}

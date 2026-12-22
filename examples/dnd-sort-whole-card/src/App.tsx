@@ -29,16 +29,20 @@ function App() {
         label="Zone 1"
         defaultDropPosition="end"
       >
-        {order.map((itemId) => (
-          <DndSort.Card
-            key={itemId}
-            label={teams[itemId].name}
-            id={itemId}
-            alignItems="center"
-          >
-            {teams[itemId].name}
-          </DndSort.Card>
-        ))}
+        {order.map((itemId) => {
+          const team = teams[itemId];
+          if (!team) return null;
+          return (
+            <DndSort.Card
+              key={itemId}
+              label={team.name}
+              id={itemId}
+              alignItems="center"
+            >
+              {team.name}
+            </DndSort.Card>
+          );
+        })}
       </DndSort.Zone>
     </DndSort>
   );

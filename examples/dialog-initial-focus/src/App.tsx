@@ -16,7 +16,7 @@ function App() {
               // Focus the save button when the dialog opens
               (el) =>
                 el.textContent === "Save" && el instanceof HTMLButtonElement,
-            ) || focusables[0]
+            )
           }
         >
           <Dialog.Header>Add New Contact</Dialog.Header>
